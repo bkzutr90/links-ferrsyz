@@ -1,0 +1,27 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Links</title>
+<link rel="stylesheet" href="/style.css"></head><body>
+<div class="wrap"><div class="panel">
+ <div class="head lbl" id="title">Links</div>
+ <div class="inner">
+  <div class="profile"><div class="avatar" id="avatar"></div>
+   <div class="name lbl" id="name"></div><div class="bio" id="bio"></div></div>
+  <div id="links" style="display:flex;flex-direction:column;gap:8px"></div>
+ </div></div></div>
+<script>
+function icon(v){ if(/^https:\/\//.test(v)){const i=document.createElement("img");i.src=v;i.className="ico";i.alt="";return i}
+ const s=document.createElement("span");s.className="ico";s.textContent=v||"🔗";return s }
+fetch("/api/data").then(r=>r.json()).then(d=>{
+ const p=d.profile||{};
+ document.title=p.name||"Links";
+ document.getElementById("title").textContent=p.name||"Links";
+ document.getElementById("name").textContent=p.name||"";
+ document.getElementById("bio").textContent=p.bio||"";
+ const av=document.getElementById("avatar");
+ if(/^https:\/\//.test(p.avatar||"")){const i=document.createElement("img");i.src=p.avatar;av.appendChild(i)}else av.textContent=p.avatar||"🙂";
+ const box=document.getElementById("links");
+ (d.links||[]).forEach(l=>{
+  const a=document.createElement("a");a.className="btn g-"+l.kind;a.href=l.url;a.target="_blank";a.rel="noopener noreferrer";
+  a.appendChild(icon(l.icon));const t=document.createElement("span");t.textContent=l.title;a.appendChild(t);box.appendChild(a)})
+}).catch(()=>{document.getElementById("bio").textContent="Gagal memuat data."});
+</script></body></html>

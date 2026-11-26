@@ -1,0 +1,66 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Admin</title>
+<link rel="stylesheet" href="/style.css"></head><body>
+<div class="wrap wide" id="wrap">
+ <div class="panel" id="loginBox"><div class="head lbl">Masuk Admin</div>
+  <div class="inner">
+   <input id="pw" type="password" placeholder="Password admin" autocomplete="current-password">
+   <button class="btn g-green" id="loginBtn"><span>Masuk</span></button>
+   <div class="msg" id="loginMsg" style="color:var(--bad)"></div></div></div>
+ <div class="panel hide" id="editBox"><div class="head lbl">Dashboard</div>
+  <div class="inner">
+   <h3>Profil</h3>
+   <input id="pName" placeholder="Nama" maxlength="60">
+   <input id="pBio" placeholder="Bio singkat" maxlength="200">
+   <input id="pAvatar" placeholder="Avatar: emoji atau URL gambar https://..." maxlength="300">
+   <h3>Link</h3><div id="list" style="display:flex;flex-direction:column;gap:8px"></div>
+   <button class="btn g-blue" id="addBtn"><span>+ Tambah Link</span></button>
+   <button class="btn g-green" id="saveBtn"><span>Simpan</span></button>
+   <div class="msg" id="msg"></div>
+   <div class="tools"><a class="btn g-yellow" href="/"><span>Lihat Halaman</span></a>
+    <button class="btn g-red" id="logoutBtn"><span>Keluar</span></button></div>
+  </div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KINDS=[["green","Hijau"],["red","Merah"],["blue","Biru"],["yellow","Kuning"],["purple","Ungu"],["grey","Abu"]];
+let data={profile:{},links:[]};
+const post=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})});
+function say(t,ok){const m=$("msg");m.textContent=t;m.style.color=ok?"var(--good)":"var(--bad)"}
+function mk(tag,props,kids){const e=Object.assign(document.createElement(tag),props||{});(kids||[]).forEach(k=>e.appendChild(k));return e}
+function btn(txt,kind,fn){const b=mk("button",{className:"btn g-"+kind,onclick:fn});b.appendChild(mk("span",{textContent:txt}));return b}
+
+function render(){
+ const list=$("list");list.innerHTML="";
+ data.links.forEach((l,i)=>{
+  const inp=(k,ph,max)=>mk("input",{value:l[k]||"",placeholder:ph,maxLength:max,oninput:e=>l[k]=e.target.value});
+  const sel=mk("select",{onchange:e=>l.kind=e.target.value},KINDS.map(([v,t])=>mk("option",{value:v,textContent:t,selected:v===l.kind})));
+  const move=d=>{const j=i+d;if(j<0||j>=data.links.length)return;[data.links[i],data.links[j]]=[data.links[j],data.links[i]];render()};
+  list.appendChild(mk("div",{className:"row"},[
+   mk("div",{className:"grid stack-m"},[inp("title","Judul tombol",60),inp("url","https://... / mailto: / tel:",500)]),
+   mk("div",{className:"grid"},[inp("icon","Icon: emoji / URL https",300),sel]),
+   mk("div",{className:"tools"},[btn("↑","grey",()=>move(-1)),btn("↓","grey",()=>move(1)),
+     btn("Hapus","red",()=>{data.links.splice(i,1);render()})])
+  ]));
+ });
+}
+function fill(){$("pName").value=data.profile.name||"";$("pBio").value=data.profile.bio||"";$("pAvatar").value=data.profile.avatar||"";render()}
+async function load(){data=await (await fetch("/api/data")).json();fill()}
+async function show(){$("loginBox").classList.add("hide");$("editBox").classList.remove("hide");await load()}
+
+$("loginBtn").onclick=async()=>{
+ $("loginMsg").textContent="";
+ const r=await post("/api/auth?a=login",{password:$("pw").value});
+ if(r.ok)show();else $("loginMsg").textContent=(await r.json()).error||"Gagal";
+};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("loginBtn").click()};
+$("addBtn").onclick=()=>{data.links.push({id:String(Date.now()),title:"",url:"https://",icon:"🔗",kind:"blue"});render()};
+$("saveBtn").onclick=async()=>{
+ data.profile={name:$("pName").value,bio:$("pBio").value,avatar:$("pAvatar").value};
+ say("Menyimpan...",true);
+ const r=await post("/api/data",data),j=await r.json();
+ if(j.ok){data=j.data;fill();say("Tersimpan ✔",true)}else say(j.error||"Gagal menyimpan");
+};
+$("logoutBtn").onclick=async()=>{await post("/api/auth?a=logout");location.reload()};
+fetch("/api/auth?a=me").then(r=>r.json()).then(j=>{if(j.ok)show()});
+</script></body></html>

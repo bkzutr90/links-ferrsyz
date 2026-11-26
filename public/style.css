@@ -1,0 +1,38 @@
+/* Gaya sama dengan UIKit: panel #5c3422, header gradien, inner #2e1a12, tombol gradien + outline + shine, FredokaOne */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+:root{--panel:#5c3422;--stroke:#26130b;--inner:#2e1a12;--row:#22140e;--rowstroke:#5c4236;--outline:#20200c;--heading:#ffd66e;--hint:#e6dcd2;--bad:#ff8a80;--good:#7dff46}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:'Fredoka One','Fredoka',system-ui,sans-serif;color:#fff;
+ background:radial-gradient(ellipse at top,#3a2216 0%,#160b07 70%) fixed;display:flex;justify-content:center;padding:max(28px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(60px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.wrap{width:100%;max-width:460px;margin:auto 0}
+.lbl{color:#fff;-webkit-text-stroke:4px #000;paint-order:stroke fill}
+.panel{background:var(--panel);border:3px solid var(--stroke);border-radius:12px;padding:6px;box-shadow:0 10px 30px #0008}
+.head{height:40px;border-radius:8px;border:2px solid var(--stroke);background:linear-gradient(180deg,#ffcc34,#ee8c0c);display:flex;align-items:center;padding:0 12px;font-size:22px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.inner{margin-top:6px;background:var(--inner);border:2px solid var(--stroke);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:8px}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:6px 14px;border-radius:8px;
+ border:2px solid var(--outline);font:inherit;font-size:18px;text-decoration:none;cursor:pointer;color:#fff;transition:transform .1s;width:100%}
+.btn::before{content:"";position:absolute;left:4px;right:4px;top:3px;height:40%;background:#fff;opacity:.18;border-radius:6px;pointer-events:none}
+.btn:hover{transform:scale(1.03)}.btn:active{transform:scale(.96)}
+.btn span{position:relative;-webkit-text-stroke:3.2px #000;paint-order:stroke fill;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn .ico{font-size:22px;width:26px;height:26px;object-fit:cover;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;-webkit-text-stroke:0}
+.g-green{background:linear-gradient(180deg,#7dff46,#2cac22)}.g-red{background:linear-gradient(180deg,#ff5454,#ba142a)}
+.g-blue{background:linear-gradient(180deg,#58ccff,#1e6cdc)}.g-grey{background:linear-gradient(180deg,#a9a9a9,#5f5f5f)}
+.g-yellow{background:linear-gradient(180deg,#ffcc34,#ee8c0c)}.g-purple{background:linear-gradient(180deg,#c58cff,#6d2fc0)}
+.profile{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0 4px}
+.avatar{width:96px;height:96px;border-radius:50%;background:var(--row);border:3px solid var(--stroke);outline:3px solid var(--rowstroke);
+ display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.name{font-size:26px}.bio{color:var(--hint);font-size:15px;line-height:1.3}
+.row{background:var(--row);border:2px solid var(--rowstroke);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+input,select{width:100%;font:inherit;font-size:16px;color:#fff;background:#160c08;border:2px solid var(--rowstroke);border-radius:8px;padding:8px 10px;outline:none}
+input:focus,select:focus{border-color:var(--heading)}
+h3{margin:2px 0;font-size:16px;color:var(--heading);font-weight:normal}
+.tools{display:flex;gap:6px}.tools .btn{min-height:36px;font-size:15px}
+.wrap.wide{max-width:640px}
+.msg{min-height:20px;font-size:14px;text-align:center}
+.hide{display:none!important}
+
+@media(max-width:560px){.grid.stack-m{grid-template-columns:1fr}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.btn{font-size:16px;min-height:44px}.name{font-size:22px}.head{font-size:19px}}
+@media(min-width:700px){.row{padding:10px}.btn{font-size:19px}}
