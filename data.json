@@ -11,6 +11,13 @@
       "url": "https://ferrsyz-studio.vercel.app",
       "icon": "🤖",
       "kind": "blue"
+    },
+    {
+      "id": "1795713972953",
+      "title": "Bot Music & Streak (API)",
+      "url": "https://https://arvexis-music.vercel.app",
+      "icon": "🎶",
+      "kind": "red"
     }
   ]
 }
