@@ -1,0 +1,16 @@
+{
+  "profile": {
+    "name": "Ferrsyz",
+    "bio": "Hi guiss...",
+    "avatar": "https://raw.githubusercontent.com/bkzutr90/links-ferrsyz/refs/heads/main/public/profile.png"
+  },
+  "links": [
+    {
+      "id": "1",
+      "title": "Custom Bot Discord",
+      "url": "https://ferrsyz-studio.vercel.app",
+      "icon": "🤖",
+      "kind": "blue"
+    }
+  ]
+}
