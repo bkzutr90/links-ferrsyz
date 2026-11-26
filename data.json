@@ -9,21 +9,21 @@
       "id": "1795714117818",
       "title": "WNI Simulator",
       "url": "https://discord.gg/4hgJTrVDSF",
-      "icon": "🎲",
+      "icon": "https://tr.rbxcdn.com/180DAY-5b221a9af6ecac4d149ec3b17a2274b7/768/432/Image/Webp/noFilter",
       "kind": "yellow"
     },
     {
       "id": "1",
       "title": "Custom Bot Discord",
       "url": "https://ferrsyz-studio.vercel.app",
-      "icon": "🤖",
+      "icon": "https://ferrsyz-studio.vercel.app/assets/img/favicon.png",
       "kind": "blue"
     },
     {
       "id": "1795713972953",
       "title": "Bot Music & Streak (API)",
       "url": "https://https://arvexis-music.vercel.app",
-      "icon": "🎶",
+      "icon": "https://arvexis-music.vercel.app/assets/bot-1.png",
       "kind": "red"
     },
     {
