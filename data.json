@@ -6,6 +6,13 @@
   },
   "links": [
     {
+      "id": "1795714117818",
+      "title": "WNI Simulator",
+      "url": "https://discord.gg/4hgJTrVDSF",
+      "icon": "🎲",
+      "kind": "yellow"
+    },
+    {
       "id": "1",
       "title": "Custom Bot Discord",
       "url": "https://ferrsyz-studio.vercel.app",
