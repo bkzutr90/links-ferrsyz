@@ -32,6 +32,13 @@
       "url": "https://www.vdplenger.web.id/",
       "icon": "https://www.vdplenger.web.id/vd-plenger-logo.webp",
       "kind": "red"
+    },
+    {
+      "id": "1797005692501",
+      "title": "Cek Daftar Teman Roblox",
+      "url": "https://roblox-checker-pi.vercel.app/",
+      "icon": "👥",
+      "kind": "blue"
     }
   ]
 }
