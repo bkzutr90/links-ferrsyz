@@ -6,6 +6,13 @@
   },
   "links": [
     {
+      "id": "1797005692501",
+      "title": "Roblox Checker",
+      "url": "https://roblox-checker-pi.vercel.app/",
+      "icon": "https://roblox-checker-pi.vercel.app/icon-192.png",
+      "kind": "blue"
+    },
+    {
       "id": "1795714117818",
       "title": "[Monopoli] Adu Nasib",
       "url": "https://discord.gg/4hgJTrVDSF",
@@ -32,13 +39,6 @@
       "url": "https://www.vdplenger.web.id/",
       "icon": "https://www.vdplenger.web.id/vd-plenger-logo.webp",
       "kind": "red"
-    },
-    {
-      "id": "1797005692501",
-      "title": "Roblox Checker",
-      "url": "https://roblox-checker-pi.vercel.app/",
-      "icon": "https://roblox-checker-pi.vercel.app/icon-192.png",
-      "kind": "blue"
     }
   ]
 }
