@@ -37,7 +37,7 @@
       "id": "1797005692501",
       "title": "Roblox Checker",
       "url": "https://roblox-checker-pi.vercel.app/",
-      "icon": "👥",
+      "icon": "https://roblox-checker-pi.vercel.app/icon-192.png",
       "kind": "blue"
     }
   ]
