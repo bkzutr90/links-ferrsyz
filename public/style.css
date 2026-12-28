@@ -59,3 +59,24 @@ h3{margin:4px 6px 0;font-size:16px;font-weight:700}
 @media(max-width:560px){.grid.stack-m{grid-template-columns:1fr}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}.btn{font-size:16px;min-height:48px}.name{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* layout admin */
+.wrap.wide{max-width:880px}
+#loginBox{max-width:420px;margin:0 auto}
+#editBox{display:flex;flex-direction:column;gap:14px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-radius:26px}
+.top h1{margin:0 6px;font-size:22px}
+.tools .btn{width:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.sec{display:flex;flex-direction:column;gap:12px}
+.sec h2{margin:2px 6px;font-size:19px}
+label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:13px;color:var(--hint)}
+#list{display:flex;flex-direction:column;gap:12px}
+.rowhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:0 4px}
+.rowhead .btn{min-height:36px;padding:4px 14px}
+.btn:disabled{opacity:.35;pointer-events:none}
+.empty{text-align:center;color:var(--hint);margin:8px}
+.savebar{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:5;border-radius:30px;padding:10px;background:rgba(20,26,64,.85)}
+.msg:empty{display:none}
+.msg{margin-bottom:6px}
+@media(min-width:760px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
