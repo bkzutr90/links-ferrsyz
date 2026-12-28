@@ -63,4 +63,4 @@ $("saveBtn").onclick=async()=>{
 };
 $("logoutBtn").onclick=async()=>{await post("/api/auth?a=logout");location.reload()};
 fetch("/api/auth?a=me").then(r=>r.json()).then(j=>{if(j.ok)show()});
-</script></body></html>
+</script><script src="/fx.js"></script></body></html>
