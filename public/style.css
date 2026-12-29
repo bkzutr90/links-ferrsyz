@@ -88,3 +88,17 @@ label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:13px;colo
 .msg:empty{display:none}
 .msg{margin-bottom:6px}
 @media(min-width:760px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+
+/* gelembung bio: mengilap + animasi */
+.bio,.bio::before,.bio::after{background-color:rgba(43,45,49,.82);color:#fff;border:1px solid var(--edge);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -6px 12px rgba(255,255,255,.07),0 6px 16px rgba(3,6,30,.35)}
+.bio{background-image:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%),linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.03) 55%);
+ background-size:250% 100%,100% 100%;background-position:150% 0,0 0;background-repeat:no-repeat;transform-origin:0 0;
+ animation:bubble-in .6s var(--spring) .3s backwards,bubble-float 3.5s ease-in-out 1s infinite,bubble-shine 4s ease-in-out 1.2s infinite}
+.bio::before,.bio::after{background-image:linear-gradient(180deg,rgba(255,255,255,.3),transparent)}
+.bio::before{animation:bubble-in .5s var(--spring) .15s backwards,bubble-float 3.5s ease-in-out .7s infinite}
+.bio::after{animation:bubble-in .5s var(--spring) backwards,bubble-float 3.5s ease-in-out .4s infinite}
+@keyframes bubble-in{from{opacity:0;scale:.3}}
+@keyframes bubble-float{50%{translate:0 -4px}}
+@keyframes bubble-shine{0%{background-position:150% 0,0 0}45%,100%{background-position:-50% 0,0 0}}
+@media(prefers-reduced-motion:reduce){.bio,.bio::before,.bio::after{animation:none!important}}
