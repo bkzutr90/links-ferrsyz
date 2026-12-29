@@ -33,9 +33,17 @@ body::after{bottom:-28vmax;right:-25vmax;background:radial-gradient(circle at 40
 #links .btn:nth-child(even)::after{animation-delay:1.2s}
 
 .profile{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0 8px}
-.avatar{width:104px;height:104px;padding:6px;display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden;animation:morph 8s ease-in-out infinite,float 5s ease-in-out infinite}
+.avatar{border-radius:50%;width:104px;height:104px;padding:6px;display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden;animation:morph 8s ease-in-out infinite,float 5s ease-in-out infinite}
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.name{font-size:28px;font-weight:700}.bio{color:var(--hint);font-size:15px;line-height:1.45}
+.name{font-size:28px;font-weight:700}
+/* bio sebagai gelembung status di samping avatar */
+.who{display:flex;justify-content:center;align-items:flex-start;gap:8px;max-width:100%;padding-top:8px}
+.who .avatar{flex:none}
+.bio{position:relative;min-width:0;margin-top:40px;padding:10px 14px;border-radius:18px;background:#2b2d31;color:#dbdee1;font-size:14px;line-height:1.4;text-align:left;overflow-wrap:anywhere}
+.bio::before,.bio::after{content:"";position:absolute;border-radius:50%;background:#2b2d31}
+.bio::before{width:20px;height:20px;top:-9px;left:6px}
+.bio::after{width:11px;height:11px;top:-20px;left:-3px}
+.bio:empty{display:none}
 
 .row{border-radius:22px;padding:10px;display:flex;flex-direction:column;gap:8px;animation:rise .5s var(--spring) backwards}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
