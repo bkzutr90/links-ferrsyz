@@ -102,3 +102,6 @@ label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:13px;colo
 @keyframes bubble-float{50%{translate:0 -4px}}
 @keyframes bubble-shine{0%{background-position:150% 0,0 0}45%,100%{background-position:-50% 0,0 0}}
 @media(prefers-reduced-motion:reduce){.bio,.bio::before,.bio::after{animation:none!important}}
+/* bulatan ekor: terpisah dari gelembung, ikut melayang bersama induknya */
+.bio::before{width:13px;height:13px;top:-17px;left:8px;animation:bubble-in .5s var(--spring) .15s backwards}
+.bio::after{width:8px;height:8px;top:-27px;left:-3px;animation:bubble-in .5s var(--spring) backwards}
